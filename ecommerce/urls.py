@@ -17,10 +17,12 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path,include
 from rest_framework.authtoken.views import obtain_auth_token
+from .views import health_check
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("api/",include("shop.urls")),
     path("api/login/",obtain_auth_token),
+    path("api/health/", health_check),
 ]
 
